@@ -8,7 +8,7 @@ The demo company is **Quillon**, a made-up software scale-up with five employees
 
 ## How it works
 
-**Interactive walkthrough:** [Mempact: how it works](https://claude.ai/artifact/FVEm4152q381wvbRPFsjjy). It has a clickable architecture map and an animated 8-step demo. The same page is in the repo as [`docs/mempact-overview.html`](docs/mempact-overview.html), so you can open it in a browser without the link.
+**Interactive walkthrough:** a clickable architecture map and an animated 8-step demo, in [`docs/mempact-overview.html`](docs/mempact-overview.html). Download it and open it in a browser. The public site also serves it at `/how-it-works/`.
 
 The demo follows one fact from a private chat to a colleague's answer:
 
@@ -59,7 +59,7 @@ The main interface is a Next.js console in `web/` that talks to a FastAPI layer 
 cd web && npm install && npm run dev               # console on http://localhost:3000
 ```
 
-`http://localhost:3000` opens the public landing page with a working waitlist (saved to `data/state/waitlist.jsonl`). **Sign in** opens the demo workspace:
+`http://localhost:3000` opens the public landing page with a working waitlist (saved to `data/state/waitlist.jsonl`). The public site is a static build of the same page (`web/scripts/build-pages.sh`, deployed by Vercel through `web/vercel.json`). It has no backend, so its waitlist opens an email instead and "Try the demo" points to the walkthrough. **Sign in** opens the demo workspace:
 
 - **Members** (Jonas, Priya, Tom, Elena) sign in only for consent and transparency: *My sharing* and *Learned from me*, where they can flag or remove any fact that came from their chats. Company-wide screens are blocked in the app and by the API.
 - **Admins** (Maria) get the full console below.

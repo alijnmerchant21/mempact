@@ -7,6 +7,7 @@ import { Logo } from "@/components/logo";
 import { HeroDemo } from "@/components/landing/hero-demo";
 import { WaitlistForm } from "@/components/landing/waitlist-form";
 import { cn } from "@/lib/utils";
+import { STATIC_SITE, WALKTHROUGH_URL } from "@/lib/site";
 
 export const metadata = { title: { absolute: "Mempact · Every Claude at your company, already briefed" } };
 
@@ -78,7 +79,9 @@ export default function Landing() {
             <a href="#faq" className="hover:text-ink">FAQ</a>
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <Link href="/sign-in" className="rounded-lg px-3 py-2 text-[14px] font-medium text-ink-2 hover:bg-subtle hover:text-ink">Sign in</Link>
+            {STATIC_SITE
+              ? <a href={WALKTHROUGH_URL} className="rounded-lg px-3 py-2 text-[14px] font-medium text-ink-2 hover:bg-subtle hover:text-ink">Walkthrough</a>
+              : <Link href="/sign-in" className="rounded-lg px-3 py-2 text-[14px] font-medium text-ink-2 hover:bg-subtle hover:text-ink">Sign in</Link>}
             <a href="#join" className="hidden rounded-full bg-ink px-4 py-2 text-[14px] font-medium text-white hover:bg-ink-2 sm:inline-flex">Join the waitlist</a>
           </div>
         </div>
@@ -104,7 +107,9 @@ export default function Landing() {
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-muted">
                 <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-mint-ink" />Consent per chat</span>
                 <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-mint-ink" />Checked against your wiki</span>
-                <Link href="/sign-in" className="inline-flex items-center gap-1 font-medium text-brand hover:underline">Try the demo<ArrowRight className="size-3.5" /></Link>
+                {STATIC_SITE
+                  ? <a href={WALKTHROUGH_URL} className="inline-flex items-center gap-1 font-medium text-brand hover:underline">See the walkthrough<ArrowRight className="size-3.5" /></a>
+                  : <Link href="/sign-in" className="inline-flex items-center gap-1 font-medium text-brand hover:underline">Try the demo<ArrowRight className="size-3.5" /></Link>}
               </div>
             </div>
             <HeroDemo />
@@ -222,7 +227,7 @@ export default function Landing() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1160px] flex-col gap-4 px-5 py-8 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="flex items-center gap-3"><Logo /><span>One checked memory for your team&apos;s AI.</span></div>
-          <div className="flex gap-5"><Link href="/sign-in" className="hover:text-ink">Demo workspace</Link><a href="#trust" className="hover:text-ink">Security</a><a href="#faq" className="hover:text-ink">FAQ</a></div>
+          <div className="flex gap-5">{STATIC_SITE ? <a href={WALKTHROUGH_URL} className="hover:text-ink">Walkthrough</a> : <Link href="/sign-in" className="hover:text-ink">Demo workspace</Link>}<a href="#trust" className="hover:text-ink">Security</a><a href="#faq" className="hover:text-ink">FAQ</a></div>
         </div>
       </footer>
     </div>

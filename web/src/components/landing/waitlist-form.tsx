@@ -3,6 +3,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check } from "lucide-react";
 import { api } from "@/lib/api";
+import { STATIC_SITE, WAITLIST_EMAIL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function WaitlistForm({ dark = false, className }: { dark?: boolean; className?: string }) {
@@ -13,6 +14,15 @@ export function WaitlistForm({ dark = false, className }: { dark?: boolean; clas
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (STATIC_SITE) {
+      // No backend on the static site: hand the signup to the visitor's email app.
+      const subject = encodeURIComponent("Mempact waitlist");
+      const body = encodeURIComponent(`Please add me to the Mempact waitlist.\n\nWork email: ${email}`);
+      window.location.href = `mailto:${WAITLIST_EMAIL}?subject=${subject}&body=${body}`;
+      setMsg(`Your email app should open. If it doesn't, write to ${WAITLIST_EMAIL}.`);
+      setState("done");
+      return;
+    }
     setState("busy");
     try {
       const r = await api<{ already: boolean }>("/api/waitlist", { method: "POST", body: JSON.stringify({ email }) });
@@ -28,7 +38,7 @@ export function WaitlistForm({ dark = false, className }: { dark?: boolean; clas
     <div className={cn("w-full max-w-[440px]", className)}>
       <AnimatePresence mode="wait" initial={false}>
         {state === "done" ? (
-          <motion.p key="done" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cn("flex h-12 items-center gap-2.5 rounded-xl border px-4 text-sm", dark ? "border-white/15 bg-white/5 text-white" : "border-ok-line bg-ok-soft text-ok")}>
+          <motion.p key="done" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={cn("flex min-h-12 items-center gap-2.5 rounded-xl border px-4 py-2.5 text-sm select-text", dark ? "border-white/15 bg-white/5 text-white" : "border-ok-line bg-ok-soft text-ok")}>
             <Check className="size-4 shrink-0" strokeWidth={2.5} />{msg}
           </motion.p>
         ) : (
