@@ -1,0 +1,17 @@
+# Private planning notes, never pushed
+Mempact-Handoff.md
+Mempact-Pilot-Spec.md
+
+# Secrets and local data
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local runtime state (vector store, consent, access log)
+data/state/
+.claude/
+
+# Test and tool caches
+.pytest_cache/

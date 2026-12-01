@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Mempact design tokens: calm, warm neutrals with one iris accent. */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-canvas: #fafaf9;
+  --color-surface: #ffffff;
+  --color-subtle: #f5f5f4;
+  --color-line: #e7e5e4;
+  --color-line-strong: #d6d3d1;
+  --color-ink: #1c1917;
+  --color-ink-2: #44403c;
+  --color-muted: #78716c;
+  --color-faint: #a8a29e;
+
+  --color-brand: #5b5bd6;
+  --color-brand-hover: #4c4bc4;
+  --color-brand-soft: #efecff;
+  --color-brand-line: #dcd5fb;
+
+  /* status colors share the pastel family: mint, butter, rose */
+  --color-ok: #1d7348;
+  --color-ok-soft: #e7f8ef;
+  --color-ok-line: #c2ebd4;
+  --color-warn: #8a5a06;
+  --color-warn-soft: #fff6d6;
+  --color-warn-line: #f6e2a0;
+  --color-bad: #a8324d;
+  --color-bad-soft: #ffeef1;
+  --color-bad-line: #fbd2db;
+
+  /* Pastels: one per idea, always with a soft line and a readable ink. */
+  --color-lavender: #f1edff;
+  --color-lavender-line: #ded5fb;
+  --color-lavender-ink: #5a46b8;
+  --color-sky: #e8f4ff;
+  --color-sky-line: #c8e2fa;
+  --color-sky-ink: #1f5f99;
+  --color-mint: #e7f8ef;
+  --color-mint-line: #c2ebd4;
+  --color-mint-ink: #1d7348;
+  --color-peach: #fff1e6;
+  --color-peach-line: #fbdcc4;
+  --color-peach-ink: #a24f17;
+  --color-rose: #ffeef1;
+  --color-rose-line: #fbd2db;
+  --color-rose-ink: #a8324d;
+  --color-butter: #fff8dc;
+  --color-butter-line: #f6e7a6;
+  --color-butter-ink: #85620b;
+
+  /* Deeper pastels for cards that must stand apart (still soft, just visible) */
+  --color-lavender-2: #e4dbff;
+  --color-peach-2: #ffe0c7;
+  --color-mint-2: #cfefdc;
+  --color-sky-2: #d4e9fc;
+  --color-rose-2: #ffdae2;
+  --color-butter-2: #fdedb0;
+
+  /* Claude's own surfaces in demos: warm ivory, so it reads as a different app */
+  --color-claude: #faf6ef;
+  --color-claude-2: #f3ece0;
+  --color-claude-line: #e9dfcf;
+
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04), 0 1px 1px rgb(28 25 23 / 0.03);
+  --shadow-pop: 0 12px 32px -12px rgb(28 25 23 / 0.18), 0 2px 6px rgb(28 25 23 / 0.06);
+
+  --animate-shimmer: shimmer 2s linear infinite;
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+html { color-scheme: light; }
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+::selection { background: var(--color-brand-soft); }
+
+.text-shimmer {
+  background: linear-gradient(90deg, var(--color-muted) 0%, var(--color-ink) 50%, var(--color-muted) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+.prose-answer p { margin: 0 0 0.75rem; }
+.prose-answer p:last-child { margin-bottom: 0; }
+.prose-answer ul, .prose-answer ol { margin: 0 0 0.75rem; padding-left: 1.15rem; }
+.prose-answer ul { list-style: disc; }
+.prose-answer ol { list-style: decimal; }
+.prose-answer li { margin: 0.25rem 0; padding-left: 0.15rem; }
+.prose-answer li::marker { color: var(--color-faint); }
+.prose-answer strong { font-weight: 600; color: var(--color-ink); }
+.prose-answer h1, .prose-answer h2, .prose-answer h3 { font-weight: 600; margin: 1rem 0 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

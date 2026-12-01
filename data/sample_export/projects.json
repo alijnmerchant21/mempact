@@ -1,0 +1,62 @@
+[
+  {
+    "uuid": "631a4356-d4d4-5069-b90d-d13b607a2a36",
+    "name": "Pricing 2027",
+    "description": "Price changes, discount rules and add-ons for 2027.",
+    "is_private": false,
+    "is_starter_project": false,
+    "prompt_template": "",
+    "created_at": "2026-11-09T09:14:00.000000Z",
+    "updated_at": "2026-11-20T17:30:00.000000Z",
+    "creator": {
+      "uuid": "743595e9-d277-504f-8f69-ba9811fa6868",
+      "full_name": "Maria Lopez"
+    },
+    "docs": []
+  },
+  {
+    "uuid": "e05e2977-9f6e-55d5-b1c0-3422cc1ae664",
+    "name": "Platform reliability",
+    "description": "API limits, webhooks, database and incidents.",
+    "is_private": false,
+    "is_starter_project": false,
+    "prompt_template": "",
+    "created_at": "2026-10-27T11:05:00.000000Z",
+    "updated_at": "2026-11-20T08:10:00.000000Z",
+    "creator": {
+      "uuid": "f391326e-6250-5ac0-a33b-3f964ecf61be",
+      "full_name": "Jonas Weber"
+    },
+    "docs": []
+  },
+  {
+    "uuid": "9a3f8b77-b4f1-5506-91dc-55384f7741c2",
+    "name": "Enterprise readiness",
+    "description": "SSO, SCIM, security reviews and enterprise customers.",
+    "is_private": false,
+    "is_starter_project": false,
+    "prompt_template": "",
+    "created_at": "2026-11-01T13:15:00.000000Z",
+    "updated_at": "2026-11-18T13:25:00.000000Z",
+    "creator": {
+      "uuid": "674b291f-20ff-588f-9ff7-5c803753861a",
+      "full_name": "Priya Nair"
+    },
+    "docs": []
+  },
+  {
+    "uuid": "ef78bf84-da0a-5e1e-b74d-a730f7e3308b",
+    "name": "Q1 launch",
+    "description": "Templates gallery launch, messaging and roadmap.",
+    "is_private": false,
+    "is_starter_project": false,
+    "prompt_template": "",
+    "created_at": "2026-10-14T14:00:00.000000Z",
+    "updated_at": "2026-11-26T15:15:00.000000Z",
+    "creator": {
+      "uuid": "1d3170c3-431d-5cef-96b4-3fa2b1128254",
+      "full_name": "Elena Petrova"
+    },
+    "docs": []
+  }
+]
